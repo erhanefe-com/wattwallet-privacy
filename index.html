@@ -1,155 +1,338 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WattWallet — Gizlilik Politikası & Destek</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WattWallet — Gizlilik Politikası &amp; Destek</title>
+  <link rel="icon" type="image/png" href="WattWallet-Icon-Light-1024.png">
+  <link rel="apple-touch-icon" href="WattWallet-Icon-Light-1024.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: light dark;
-      --bg: #f6f8fb;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #4b5563;
-      --accent: #0284c7;
-      --border: rgba(0, 0, 0, 0.08);
+      --bg: #f3f5fa;
+      --bg-gradient: radial-gradient(circle at top center, #e6ecf8 0%, #f3f5fa 55%);
+      --surface: rgba(255, 255, 255, 0.85);
+      --border: rgba(35, 59, 119, 0.1);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #233b77;
+      --accent-hover: #1a2d5c;
+      --accent-soft: rgba(35, 59, 119, 0.08);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --icon-shadow: 0 8px 20px rgba(35, 59, 119, 0.22);
     }
+
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0f1115;
-        --card: #181b21;
-        --text: #f3f4f6;
-        --muted: #9ca3af;
-        --accent: #38bdf8;
-        --border: rgba(255, 255, 255, 0.10);
+        --bg: #0b0f19;
+        --bg-gradient: radial-gradient(circle at top center, #162344 0%, #0b0f19 55%);
+        --surface: rgba(22, 29, 46, 0.78);
+        --border: rgba(255, 255, 255, 0.1);
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --accent: #7aa2ff;
+        --accent-hover: #9bb9ff;
+        --accent-soft: rgba(122, 162, 255, 0.14);
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        --icon-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
       }
     }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+      padding: 40px 20px 64px;
     }
-    main {
-      max-width: 760px;
+
+    .container {
+      max-width: 780px;
       margin: 0 auto;
-      padding: 36px 20px 64px;
     }
-    header {
+
+    /* Header */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
       margin-bottom: 28px;
+      flex-wrap: wrap;
     }
-    h1 {
-      font-size: 2rem;
-      margin: 0 0 6px;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .app-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      box-shadow: var(--icon-shadow);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-primary);
       letter-spacing: -0.02em;
+      line-height: 1.25;
     }
-    .subtitle {
-      color: var(--muted);
-      margin: 0;
-      font-size: 0.95rem;
+
+    .brand-text .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 4px;
     }
-    section {
-      background: var(--card);
+
+    .lang-nav {
+      display: inline-flex;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 22px;
-      margin-bottom: 16px;
+      border-radius: 999px;
+      padding: 4px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
-    h2 {
-      font-size: 1.1rem;
-      margin: 0 0 8px;
+
+    .lang-nav a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
+
+    .lang-nav a:hover {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .card-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+
+    .card-header h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .updated {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    section {
+      margin-bottom: 24px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
     p {
-      margin: 0 0 10px;
-      color: var(--muted);
-      font-size: 0.96rem;
+      margin-bottom: 10px;
     }
+
     p:last-child {
       margin-bottom: 0;
     }
+
+    strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
     a {
       color: var(--accent);
       text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
+
     a:hover {
-      text-decoration: underline;
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
     }
-    .lang-divider {
-      margin: 40px 0 24px;
-      border: none;
-      border-top: 1px solid var(--border);
+
+    .contact-box {
+      margin-top: 14px;
+      padding: 14px 18px;
+      background: var(--accent-soft);
+      border-radius: 12px;
+      font-size: 0.94rem;
     }
+
+    /* Footer */
     footer {
-      margin-top: 28px;
       text-align: center;
-      color: var(--muted);
       font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 24px 16px 48px;
+      }
+
+      .card {
+        padding: 24px 20px;
+        border-radius: 16px;
+      }
+
+      .app-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+      }
+
+      .brand-text h1 {
+        font-size: 1.3rem;
+      }
     }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <h1>⚡ WattWallet Gizlilik Politikası &amp; Destek</h1>
-      <p class="subtitle">Son güncelleme: Aralık 2026</p>
+  <div class="container">
+    <header class="hero">
+      <div class="brand">
+        <img src="WattWallet-Icon-Light-1024.png" alt="WattWallet Logo" class="app-icon">
+        <div class="brand-text">
+          <h1>WattWallet</h1>
+          <div class="subtitle">Gizlilik Politikası &amp; Destek / Privacy Policy &amp; Support</div>
+        </div>
+      </div>
+
+      <nav class="lang-nav" aria-label="Dil Seçimi">
+        <a href="#tr">Türkçe</a>
+        <a href="#en">English</a>
+      </nav>
     </header>
 
-    <section>
-      <h2>1. Verilerin Saklanması ve Gizlilik</h2>
-      <p>WattWallet, isteğe bağlı olarak girdiğiniz adınız, profil fotoğrafınız, elektrikli araç bilgileriniz (marka, model, isteğe bağlı plaka), şarj kayıtlarınız ve ev elektrik tarifesi tercihlerinizi yalnızca kendi cihazınızda (SwiftData) ve isteğe bağlı olarak kişisel Apple iCloud (CloudKit) hesabınızda saklar.</p>
-      <p>Geliştirici olarak kişisel verilerinize veya şarj geçmişinize erişimimiz yoktur ve verileriniz hiçbir harici sunucuya gönderilmez.</p>
-    </section>
+    <main>
+      <!-- Türkçe -->
+      <article id="tr" class="card">
+        <div class="card-header">
+          <h2>WattWallet Gizlilik Politikası &amp; Destek</h2>
+          <span class="updated">Son güncelleme: Aralık 2026</span>
+        </div>
 
-    <section>
-      <h2>2. Konum Verileri</h2>
-      <p><strong>Yakındaki Şarj İstasyonları</strong> ekranını kullandığınızda konum bilginiz yalnızca cihaz üzerinde Apple Haritalar (MapKit) aracılığıyla çevrenizdeki elektrikli araç şarj noktalarını listelemek ve mesafe hesaplamak amacıyla kullanılır. Konum geçmişi kaydedilmez, profillenmez ve üçüncü taraflarla paylaşılmaz.</p>
-    </section>
+        <section>
+          <h3>1. Verilerin Saklanması ve Gizlilik</h3>
+          <p>WattWallet, isteğe bağlı olarak girdiğiniz adınız, profil fotoğrafınız, elektrikli araç bilgileriniz (marka, model, isteğe bağlı plaka), şarj kayıtlarınız ve ev elektrik tarifesi tercihlerinizi yalnızca kendi cihazınızda (SwiftData) ve isteğe bağlı olarak kişisel Apple iCloud (CloudKit) hesabınızda saklar.</p>
+          <p>Geliştirici olarak kişisel verilerinize veya şarj geçmişinize erişimimiz yoktur ve verileriniz hiçbir harici sunucuya gönderilmez.</p>
+        </section>
 
-    <section>
-      <h2>3. Uygulama İçi Satın Almalar (WattWallet Pro)</h2>
-      <p>WattWallet Pro yıllık abonelik ve ömür boyu satın alma işlemleri Apple App Store (StoreKit 2) üzerinden yürütülür. Ödeme ve kart bilgileriniz doğrudan Apple tarafından işlenir; geliştirici tarafından görülmez veya saklanmaz.</p>
-      <p>Kullanım Koşulları için Apple'ın standart sözleşmesi geçerlidir: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standart EULA</a>.</p>
-    </section>
+        <section>
+          <h3>2. Konum Verileri</h3>
+          <p><strong>Yakındaki Şarj İstasyonları</strong> ekranını kullandığınızda konum bilginiz yalnızca cihaz üzerinde Apple Haritalar (MapKit) aracılığıyla çevrenizdeki elektrikli araç şarj noktalarını listelemek ve mesafe hesaplamak amacıyla kullanılır. Konum geçmişi kaydedilmez, profillenmez ve üçüncü taraflarla paylaşılmaz.</p>
+        </section>
 
-    <section>
-      <h2>4. Analitik, Reklam ve Takip</h2>
-      <p>WattWallet hiçbir üçüncü parti reklam ağı, analitik SDK'sı veya kullanıcı takip (tracking) teknolojisi içermez. Verileriniz üçüncü kişilerle paylaşılmaz veya satılmaz.</p>
-    </section>
+        <section>
+          <h3>3. Uygulama İçi Satın Almalar (WattWallet Pro)</h3>
+          <p>WattWallet Pro yıllık abonelik ve ömür boyu satın alma işlemleri Apple App Store (StoreKit 2) üzerinden yürütülür. Ödeme ve kart bilgileriniz doğrudan Apple tarafından işlenir; geliştirici tarafından görülmez veya saklanmaz.</p>
+          <p>Kullanım Koşulları için Apple'ın standart sözleşmesi geçerlidir: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standart EULA</a>.</p>
+        </section>
 
-    <section>
-      <h2>5. Veri Kontrolü, Silme ve Destek</h2>
-      <p>Kayıtlarınızı ve araçlarınızı tek tek silebileceğiniz gibi, <strong>Profilim &rarr; Veri &amp; Yedekleme &rarr; Tüm Verileri Sil</strong> adımıyla tüm şarj kayıtlarınızı, araçlarınızı, profil bilgilerinizi ve tercihlerinizi tek dokunuşla kalıcı olarak temizleyebilirsiniz. iCloud eşitleme açıksa bu silme işlemi kişisel iCloud hesabınıza da yansır.</p>
-      <p>Uygulama içindeki <strong>Geri Bildirim &amp; Öneri</strong> ekranı mesajınızı kendi e-posta uygulamanız aracılığıyla geliştiriciye iletir; yalnızca teşhis kolaylığı için uygulama ve iOS sürümü eklenir, şarj verileriniz paylaşılmaz.</p>
-      <p>Destek, soru ve önerileriniz için iletişim: <a href="mailto:erhanefe.dev@gmail.com"><strong>erhanefe.dev@gmail.com</strong></a>.</p>
-    </section>
+        <section>
+          <h3>4. Analitik, Reklam ve Takip</h3>
+          <p>WattWallet hiçbir üçüncü parti reklam ağı, analitik SDK'sı veya kullanıcı takip (tracking) teknolojisi içermez. Verileriniz üçüncü kişilerle paylaşılmaz veya satılmaz.</p>
+        </section>
 
-    <hr class="lang-divider" />
+        <section>
+          <h3>5. Veri Kontrolü, Silme ve Destek</h3>
+          <p>Kayıtlarınızı ve araçlarınızı tek tek silebileceğiniz gibi, <strong>Profilim &rarr; Veri &amp; Yedekleme &rarr; Tüm Verileri Sil</strong> adımıyla tüm şarj kayıtlarınızı, araçlarınızı, profil bilgilerinizi ve tercihlerinizi tek dokunuşla kalıcı olarak temizleyebilirsiniz. iCloud eşitleme açıksa bu silme işlemi kişisel iCloud hesabınıza da yansır.</p>
+          <p>Uygulama içindeki <strong>Geri Bildirim &amp; Öneri</strong> ekranı mesajınızı kendi e-posta uygulamanız aracılığıyla geliştiriciye iletir; yalnızca teşhis kolaylığı için uygulama ve iOS sürümü eklenir, şarj verileriniz paylaşılmaz.</p>
+          <div class="contact-box">
+            Destek, soru ve önerileriniz için iletişim: <a href="mailto:erhanefe.dev@gmail.com"><strong>erhanefe.dev@gmail.com</strong></a>
+          </div>
+        </section>
+      </article>
 
-    <header>
-      <h1>Privacy Policy &amp; Support (English)</h1>
-      <p class="subtitle">Last updated: December 2026</p>
-    </header>
+      <!-- English -->
+      <article id="en" class="card" lang="en">
+        <div class="card-header">
+          <h2>Privacy Policy &amp; Support (English)</h2>
+          <span class="updated">Last updated: December 2026</span>
+        </div>
 
-    <section>
-      <h2>1. Data Collection &amp; Storage</h2>
-      <p>WattWallet stores your optional display name, profile photo, electric vehicle details (brand, model, optional license plate), charging logs, and home electricity tariff settings locally on your device (SwiftData) and optionally in your private Apple iCloud (CloudKit) account. We do not collect, access, or transmit your personal data to any developer-controlled servers.</p>
-    </section>
+        <section>
+          <h3>1. Data Collection &amp; Storage</h3>
+          <p>WattWallet stores your optional display name, profile photo, electric vehicle details (brand, model, optional license plate), charging logs, and home electricity tariff settings locally on your device (SwiftData) and optionally in your private Apple iCloud (CloudKit) account. We do not collect, access, or transmit your personal data to any developer-controlled servers.</p>
+        </section>
 
-    <section>
-      <h2>2. Location, Purchases &amp; Tracking</h2>
-      <p>Location access is optional and used solely on-device via Apple MapKit to display nearby EV charging stations. In-app purchases and subscriptions are processed exclusively by Apple StoreKit 2 under the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA</a>. WattWallet contains no ads, no third-party analytics, and no user tracking.</p>
-    </section>
+        <section>
+          <h3>2. Location, Purchases &amp; Tracking</h3>
+          <p>Location access is optional and used solely on-device via Apple MapKit to display nearby EV charging stations. In-app purchases and subscriptions are processed exclusively by Apple StoreKit 2 under the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standard EULA</a>. WattWallet contains no ads, no third-party analytics, and no user tracking.</p>
+        </section>
 
-    <section>
-      <h2>3. Data Deletion &amp; Contact Support</h2>
-      <p>You can delete individual records or clear all app data at any time via <strong>Profile &rarr; Delete All Data</strong> (which also removes synced records from your private iCloud database if iCloud sync is enabled). The in-app Feedback screen uses your own email app and never attaches personal charging records.</p>
-      <p>Support &amp; inquiries: <a href="mailto:erhanefe.dev@gmail.com"><strong>erhanefe.dev@gmail.com</strong></a>.</p>
-    </section>
+        <section>
+          <h3>3. Data Deletion &amp; Contact Support</h3>
+          <p>You can delete individual records or clear all app data at any time via <strong>Profile &rarr; Delete All Data</strong> (which also removes synced records from your private iCloud database if iCloud sync is enabled). The in-app Feedback screen uses your own email app and never attaches personal charging records.</p>
+          <div class="contact-box">
+            Support &amp; inquiries: <a href="mailto:erhanefe.dev@gmail.com"><strong>erhanefe.dev@gmail.com</strong></a>
+          </div>
+        </section>
+      </article>
+    </main>
 
     <footer>
-      © 2026 WattWallet · Tüm hakları saklıdır.
+      &copy; 2026 WattWallet &middot; Tüm hakları saklıdır.
     </footer>
-  </main>
+  </div>
 </body>
 </html>
