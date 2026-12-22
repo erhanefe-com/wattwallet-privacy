@@ -1,0 +1,38 @@
+name: Update EPDK Fuel Prices
+
+on:
+  schedule:
+    # Her Pazartesi ve her ayın 2, 4, 6'sında saat 06:15 UTC (09:15 TSİ)
+    - cron: "15 6 * * 1"
+    - cron: "15 6 2,4,6 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update fuel-prices.json
+        run: python3 scripts/update_fuel_prices.py
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet fuel-prices.json; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fuel-prices.json
+          git commit -m "chore: update EPDK fuel prices"
+          git push
