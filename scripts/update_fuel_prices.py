@@ -82,7 +82,7 @@ class TableCollector(HTMLParser):
         self._table_heading = ""
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag in ("h1", "h2", "h3", "h4"):
+        if tag in ("h1", "h2", "h3", "h4", "strong", "b", "caption", "p"):
             self._in_heading = True
             self._heading_buf = []
         elif tag == "table" and not self._in_table:
@@ -97,10 +97,10 @@ class TableCollector(HTMLParser):
             self._cell_buf = []
 
     def handle_endtag(self, tag: str) -> None:
-        if tag in ("h1", "h2", "h3", "h4") and self._in_heading:
+        if tag in ("h1", "h2", "h3", "h4", "strong", "b", "caption", "p") and self._in_heading:
             self._in_heading = False
             heading = " ".join("".join(self._heading_buf).split())
-            if heading:
+            if heading and re.search(r"\b20\d{2}\b", heading):
                 self._last_heading = heading
         elif tag in ("td", "th") and self._in_cell:
             self._in_cell = False
