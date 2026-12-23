@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WattWallet — Gizlilik Politikası & Destek</title>
+  <link rel="icon" type="image/png" href="WattWallet-Icon-Light-1024.png" />
+  <link rel="apple-touch-icon" href="WattWallet-Icon-Light-1024.png" />
   <style>
     :root {
       color-scheme: light dark;
@@ -38,6 +40,21 @@
     }
     header {
       margin-bottom: 28px;
+    }
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .app-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+      flex-shrink: 0;
+      display: block;
+      object-fit: cover;
     }
     h1 {
       font-size: 2rem;
@@ -90,9 +107,12 @@
 </head>
 <body>
   <main>
-    <header>
-      <h1>⚡ WattWallet Gizlilik Politikası &amp; Destek</h1>
-      <p class="subtitle">Son güncelleme: Aralık 2026 · Bundle ID: com.erhanefe.wattwallet</p>
+    <header class="brand-header">
+      <img class="app-icon" src="WattWallet-Icon-Light-1024.png" alt="WattWallet" width="56" height="56" />
+      <div>
+        <h1>WattWallet Gizlilik Politikası &amp; Destek</h1>
+        <p class="subtitle">Son güncelleme: Aralık 2026 · Bundle ID: com.erhanefe.wattwallet</p>
+      </div>
     </header>
 
     <section>
@@ -131,7 +151,7 @@
     <section>
       <h2>7. Veri Kontrolü, Silme ve Destek</h2>
       <p>Kayıtlarınızı ve araçlarınızı tek tek silebileceğiniz gibi, <strong>Ayarlar &rarr; Veri &amp; Yedekleme &rarr; Tüm Verileri Sil</strong> adımıyla tüm şarj kayıtlarınızı, araçlarınızı, profil bilgilerinizi ve tercihlerinizi tek dokunuşla kalıcı olarak temizleyebilirsiniz. iCloud eşitleme açıksa bu silme işlemi kişisel iCloud hesabınıza da yansır.</p>
-      <p>Uygulama içindeki <strong>Geri Bildirim &amp; Öneri</strong> ekranı mesajınızı kendi e-posta uygulamanız aracılığıyla geliştiriciye iletir; yalnızca teşhis kolaylığı için uygulama ve iOS sürümü eklenir, şarj verileriniz paylaşılmaz.</p>
+      <p>Uygulama içindeki <strong>Geri Bildirim &amp; Öneri</strong> ekranı mesajınızı kendi e-posta uygulamanız aracılığıyla geliştiriciye iletir; yalnızca teşhis kolaylığı için seçtiğiniz geri bildirim kategorisi, uygulama sürümü, iOS sürümü ve abonelik planı durumu (Ücretsiz / Pro) düzenlenebilir e-posta taslağına önceden eklenir. Şarj kayıtlarınız veya kişisel verileriniz eklenmez.</p>
       <p>Destek, soru ve önerileriniz için iletişim: <a href="mailto:erhanefe.dev@gmail.com"><strong>erhanefe.dev@gmail.com</strong></a>.</p>
     </section>
 
@@ -161,7 +181,7 @@
 
     <section>
       <h2>4. Data Deletion &amp; Contact Support</h2>
-      <p>You can delete individual records or clear all app data at any time via <strong>Settings &rarr; Data &amp; Backup &rarr; Delete All Data</strong> (which also removes synced records from your private iCloud database if iCloud sync is enabled). The in-app Feedback screen uses your own email app and never attaches personal charging records.</p>
+      <p>You can delete individual records or clear all app data at any time via <strong>Settings &rarr; Data &amp; Backup &rarr; Delete All Data</strong> (which also removes synced records from your private iCloud database if iCloud sync is enabled). The in-app Feedback screen opens a user-editable draft in your own email app; for diagnostic convenience, only the selected feedback category, app version, iOS version, and subscription plan status (Free / Pro) are pre-filled — no charging records or personal data are attached.</p>
       <p>Support &amp; inquiries: <a href="mailto:erhanefe.dev@gmail.com"><strong>erhanefe.dev@gmail.com</strong></a>.</p>
     </section>
 
